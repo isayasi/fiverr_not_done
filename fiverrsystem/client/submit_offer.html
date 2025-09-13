@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Dashboard - Submit Offer</title>
+  <link rel="stylesheet" href="../css/submit_offer.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="dashboard-header">
+    <div class="header-container">
+      <div class="logo">
+        <h2>fiverr<span class="accent">.</span></h2>
+      </div>
+      <nav class="main-nav">
+        <a href="client_dashboard.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="client_messages.html" class="nav-link"><i class="fas fa-comments"></i> Messages</a>
+        <a href="client_orders.html" class="nav-link"><i class="fas fa-shopping-bag"></i> Orders</a>
+        <a href="client_offers.html" class="nav-link active"><i class="fas fa-handshake"></i> Offers</a>
+      </nav>
+      <div class="user-menu">
+        <div class="notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-profile">
+          <img src="https://wallpapers.com/images/hd/enhypen-heeseung-in-school-uniform-phone-nz0t2j4ujkjvdr4l.jpg" alt="User profile">
+          <span>John Client</span>
+        </div> 
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Content -->
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-widget">
+        <h3>Quick Stats</h3>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value">5</div>
+            <div class="stat-label">Active Orders</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Pending Offers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Completed</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-widget">
+        <h3>Recent Activity</h3>
+        <ul class="activity-list">
+          <li>
+            <i class="fas fa-comment-dots activity-icon"></i>
+            <div class="activity-content">
+              <p>You messaged Sarah Designer</p>
+              <span class="activity-time">2 hours ago</span>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-check-circle activity-icon"></i>
+            <div class="activity-content">
+              <p>Order #1234 was completed</p>
+              <span class="activity-time">1 day ago</span>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-handshake activity-icon"></i>
+            <div class="activity-content">
+              <p>You submitted an offer to Mark Developer</p>
+              <span class="activity-time">2 days ago</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+      <div class="main-header">
+        <h1>Submit Offer</h1>
+        <div class="breadcrumb">
+          <a href="client_dashboard.html">Dashboard</a> > <a href="client_proposals.html">Proposals</a> > Submit Offer
+        </div>
+      </div>
+
+      <!-- Proposal Info Card -->
+      <div class="card proposal-card">
+        <div class="card-header">
+          <h2>Proposal Details</h2>
+        </div>
+        <div class="card-body">
+          <div class="proposal-info">
+            <div class="proposal-image">
+              <img src="https://logos-world.net/wp-content/uploads/2020/10/WordPress-Logo.png" alt="Proposal image">
+            </div>
+            <div class="proposal-details">
+              <h3 id="proposalTitle">Build WordPress E-commerce Site</h3>
+              <div class="proposal-meta">
+                <span class="proposal-category"><i class="fas fa-tag"></i> Web Development</span>
+                <span class="proposal-freelancer"><i class="fas fa-user"></i> Proposed by: Sarah Designer</span>
+                <span class="proposal-date"><i class="fas fa-clock"></i> Received: 2 days ago</span>
+              </div>
+              <p class="proposal-description">
+                I will build a professional WordPress e-commerce website with WooCommerce integration, 
+                responsive design, and 5 custom pages. Delivery within 7 days.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offer Form -->
+      <div class="card offer-form-card">
+        <div class="card-header">
+          <h2>Submit Your Offer</h2>
+        </div>
+        <div class="card-body">
+          <form id="offerForm" method="post" action="php/submit_offer.php">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="amount">Your Offer Amount (USD)</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-dollar-sign"></i>
+                  <input type="number" id="amount" name="amount" step="0.01" min="5" placeholder="0.00" required>
+                </div>
+                <div class="form-hint">Minimum offer: $5.00</div>
+              </div>
+              
+              <div class="form-group">
+                <label for="delivery">Estimated Delivery Time</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                  <select id="delivery" name="delivery" required>
+                    <option value="">Select delivery time</option>
+                    <option value="1">24 hours</option>
+                    <option value="3">3 days</option>
+                    <option value="7">7 days</option>
+                    <option value="14">14 days</option>
+                    <option value="30">30 days</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message to Freelancer (Optional)</label>
+              <textarea id="message" name="message" rows="5" placeholder="Add any specific requirements or questions for the freelancer..."></textarea>
+              <div class="char-count"><span id="charCount">0</span>/500 characters</div>
+            </div>
+
+            <div class="offer-summary">
+              <h3>Offer Summary</h3>
+              <div class="summary-item">
+                <span>Your offer:</span>
+                <span id="summaryAmount">$0.00</span>
+              </div>
+              <div class="summary-item">
+                <span>Service fee (10%):</span>
+                <span id="summaryFee">$0.00</span>
+              </div>
+              <div class="summary-item total">
+                <span>You'll pay:</span>
+                <span id="summaryTotal">$0.00</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" onclick="window.history.back()">
+                <i class="fas fa-arrow-left"></i> Back
+              </button>
+              <button type="submit" id="submitBtn" class="btn-primary">
+                <i class="fas fa-paper-plane"></i> Submit Offer
+              </button>
+            </div>
+
+            <div class="error-message" id="errorMsg" style="display:none"></div>
+            <div class="success-message" id="successMsg" style="display:none"></div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Character count for message textarea
+    document.getElementById('message').addEventListener('input', function() {
+      const charCount = this.value.length;
+      document.getElementById('charCount').textContent = charCount;
+      
+      if (charCount > 500) {
+        this.style.borderColor = '#b00020';
+      } else {
+        this.style.borderColor = '#ddd';
+      }
+    });
+
+    // Calculate offer summary
+    document.getElementById('amount').addEventListener('input', function() {
+      const amount = parseFloat(this.value) || 0;
+      const fee = amount * 0.1;
+      const total = amount + fee;
+      
+      document.getElementById('summaryAmount').textContent = `$${amount.toFixed(2)}`;
+      document.getElementById('summaryFee').textContent = `$${fee.toFixed(2)}`;
+      document.getElementById('summaryTotal').textContent = `$${total.toFixed(2)}`;
+    });
+
+    // Form submission handling
+    document.getElementById('offerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const amount = parseFloat(document.getElementById('amount').value);
+      const delivery = document.getElementById('delivery').value;
+      
+      // Basic validation
+      if (!amount || amount < 5) {
+        showError('Please enter a valid amount (minimum $5.00)');
+        return;
+      }
+      
+      if (!delivery) {
+        showError('Please select a delivery time');
+        return;
+      }
+      
+      // Simulate successful submission
+      showSuccess('Your offer has been submitted successfully!');
+      
+      // In a real application, this would be an AJAX call to PHP
+      // setTimeout(() => {
+      //   window.location.href = 'client_offers.html';
+      // }, 2000);
+    });
+
+    function showError(message) {
+      const errorElement = document.getElementById('errorMsg');
+      errorElement.textContent = message;
+      errorElement.style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+      
+      // Scroll to error message
+      errorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function showSuccess(message) {
+      const successElement = document.getElementById('successMsg');
+      successElement.textContent = message;
+      successElement.style.display = 'block';
+      document.getElementById('errorMsg').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
